@@ -1,0 +1,19 @@
+name: Build iPad IPA
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: xcodebuild -project MusicNotebook.xcodeproj -scheme MusicNotebook -configuration Release -sdk iphoneos -derivedData build CODE_SIGNING_ALLOWED=NO build
+      - run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/MusicNotebook.app Payload/
+          zip -qr MusicNotebook.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MusicNotebook-IPA
+          path: MusicNotebook.ipa

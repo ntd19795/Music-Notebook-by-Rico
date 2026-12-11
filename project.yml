@@ -1,0 +1,17 @@
+name: MusicNotebook
+options:
+  deploymentTarget:
+    iOS: '17.0'
+targets:
+  MusicNotebook:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rico.musicnotebook
+        INFOPLIST_KEY_CFBundleDisplayName: Music Notebook by Rico
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: 2
+        CODE_SIGNING_ALLOWED: NO
+        SWIFT_VERSION: 5.0
